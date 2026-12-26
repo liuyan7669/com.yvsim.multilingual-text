@@ -20,11 +20,11 @@
 
 当前源码版本为 `1.0.1`，最低 Unity 2021.3。
 
-在 **Window > Package Manager > + > Add package from disk...** 中选择本包根目录的 `package.json`。安装本包前，先用相同方式安装本地 `com.yvsim.inspector-groups` `1.0.0`，或将两者一起作为 embedded package 放入项目 `Packages/` 目录。
+在 **Window > Package Manager > + > Add package from disk...** 中选择本包根目录的 `package.json`。安装本包前，先用相同方式安装本地 `com.yvsim.inspector-groups` `1.0.1`，或将两者一起作为 embedded package 放入项目 `Packages/` 目录。
 
 也可把完整包目录（含 `.meta`）放入项目 `Packages/com.yvsim.multilingual-text`，由 Unity 作为 embedded package 加载。
 
-要使用 `1.0.1` 的修复，请安装本地源码或下文的 Git `#main` 分支。Git 标签 `v1.0.0` 和 OpenUPM 的 `1.0.0` 均对应首次发布的版本。
+本包提供本地源码、Git 和 OpenUPM 安装方式；固定版本使用 `1.0.1`，具体步骤见下文。
 
 ## 创建示例配置
 
@@ -148,7 +148,7 @@ Listener Inspector 会按照当前场景 Manager 的 `File Name` 显示词条内
 
 ## Inspector 统一依赖
 
-本包依赖 `com.yvsim.inspector-groups` `1.0.0`，只声明字段、状态与业务操作。Inspector 的布局、样式和控件绘制由 Inspector Groups 提供；包内分组使用框架样式，用户新增分组默认使用普通样式。核心包不依赖其他 Yvsim 业务包，Samples 的明确可选组合除外。
+本包依赖 `com.yvsim.inspector-groups` `1.0.1`，只声明字段、状态与业务操作。Inspector 的布局、样式和控件绘制由 Inspector Groups 提供；包内分组使用框架样式，用户新增分组默认使用普通样式。核心包不依赖其他 Yvsim 业务包，Samples 的明确可选组合除外。
 
 ## 从 GitHub 安装
 
@@ -156,7 +156,7 @@ Listener Inspector 会按照当前场景 Manager 的 `File Name` 显示词条内
 
 先通过 Package Manager 的 Add package from git URL 安装以下 Yvsim 依赖，再安装本包：
 
-- `https://github.com/liuyan7669/com.yvsim.inspector-groups.git#main`（1.0.0）
+- `https://github.com/liuyan7669/com.yvsim.inspector-groups.git#main`（1.0.1）
 
 在 Unity Package Manager 选择 Add package from git URL，输入：
 
@@ -164,7 +164,7 @@ Listener Inspector 会按照当前场景 Manager 的 `File Name` 显示词条内
 https://github.com/liuyan7669/com.yvsim.multilingual-text.git#main
 ```
 
-此地址跟随 main 分支。需要固定 1.0.0 源码时，将 `#main` 改为 `#v1.0.0`；Unity 官方依赖仍按 package.json 解析。
+此地址跟随 main 分支。需要固定 1.0.1 源码时，将 `#main` 改为 `#v1.0.1`；Unity 官方依赖仍按 package.json 解析。
 
 ## 从 OpenUPM 安装
 
@@ -174,12 +174,12 @@ https://github.com/liuyan7669/com.yvsim.multilingual-text.git#main
 - URL：`https://package.openupm.com`
 - Scope：`com.yvsim`
 
-然后在 Package Manager 中通过 Add package by name 输入 `com.yvsim.multilingual-text`，版本填 `1.0.0`。也可从 My Registries 中选择本包。声明的 Yvsim 依赖由 OpenUPM 解析，Unity 官方依赖仍由 Unity 注册表提供。
+然后在 Package Manager 中通过 Add package by name 输入 `com.yvsim.multilingual-text`，版本填 `1.0.1`。也可从 My Registries 中选择本包。声明的 Yvsim 依赖由 OpenUPM 解析，Unity 官方依赖仍由 Unity 注册表提供。
 
 如果已安装 OpenUPM CLI，可在工程根目录执行：
 
 ```sh
-openupm add com.yvsim.multilingual-text@1.0.0
+openupm add com.yvsim.multilingual-text@1.0.1
 ```
 
 [OpenUPM 包页面](https://openupm.com/packages/com.yvsim.multilingual-text/)
