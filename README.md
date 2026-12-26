@@ -14,15 +14,17 @@
 - 翻译任务使用 Unity 可取消进度条，可随时停止。
 - 支持通过 `UnityWebRequest` 从 `StreamingAssets` 异步加载配置。
 
+启用 Manager 的「记住用户语言」后，每次切换语言都会立即保存 PlayerPrefs，重启应用时恢复选择；无需业务另行调用 `PlayerPrefs.Save()`。关闭该选项时不保存语言偏好。
+
 ## 安装
 
-当前源码版本为 `1.0.0`，最低 Unity 2021.3。
+当前源码版本为 `1.0.1`，最低 Unity 2021.3。
 
 在 **Window > Package Manager > + > Add package from disk...** 中选择本包根目录的 `package.json`。安装本包前，先用相同方式安装本地 `com.yvsim.inspector-groups` `1.0.0`，或将两者一起作为 embedded package 放入项目 `Packages/` 目录。
 
 也可把完整包目录（含 `.meta`）放入项目 `Packages/com.yvsim.multilingual-text`，由 Unity 作为 embedded package 加载。
 
-本包提供本地源码、Git 和 OpenUPM 安装方式；固定版本使用 `1.0.0`，具体步骤见下文。
+要使用 `1.0.1` 的修复，请安装本地源码或下文的 Git `#main` 分支。Git 标签 `v1.0.0` 和 OpenUPM 的 `1.0.0` 均对应首次发布的版本。
 
 ## 创建示例配置
 

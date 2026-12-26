@@ -34,7 +34,7 @@ namespace Yvsim.MultilingualText
         [SerializeField, Tooltip("缺少对应语言翻译时的回退语言。")] private SupportedLanguage fallbackLanguage = SupportedLanguage.ChineseSimplified;
         [Yvsim.InspectorGroups.FoldoutGroup("偏好持久化", true, style: Yvsim.InspectorGroups.InspectorGroupStyle.Framework)]
         [Yvsim.InspectorGroups.Label("记住用户语言")]
-        [SerializeField, Tooltip("是否在 PlayerPrefs 中记录用户的语言选择。")] private bool rememberLanguage;
+        [SerializeField, Tooltip("启用后在语言切换时立即将选择保存到 PlayerPrefs，下次启动时恢复。")] private bool rememberLanguage;
         [Yvsim.InspectorGroups.EnableIf("rememberLanguage")]
         [Yvsim.InspectorGroups.Label("存储键名")]
         [SerializeField, Tooltip("在 PlayerPrefs 中存储语言偏好的键名。")] private string languagePreferenceKey = "MultilingualText.CurrentLanguage";
@@ -277,6 +277,8 @@ namespace Yvsim.MultilingualText
             if (rememberLanguage && !string.IsNullOrWhiteSpace(languagePreferenceKey))
             {
                 PlayerPrefs.SetInt(languagePreferenceKey, (int)currentLanguage);
+                // Android 进程可能直接终止，不能依赖退出回调保存语言偏好。
+                PlayerPrefs.Save();
             }
         }
 
